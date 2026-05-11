@@ -1,0 +1,36 @@
+{
+  "name": "TRONO",
+  "short_name": "TRONO",
+  "description": "Liga fitness competitiva para retos, rankings, teams, gyms e intentos validados por video.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "categories": ["sports", "health", "fitness"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Subir intento",
+      "short_name": "Subir",
+      "description": "Abrir el flujo de intento competitivo en TRONO",
+      "url": "./?action=upload",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1b1033">
+    <meta name="description" content="TRONO, liga fitness competitiva para retos, rankings, teams, gyms e intentos validados por video.">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="TRONO">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>TRONO</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link rel="stylesheet" href="styles.css?v=3">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <img class="app-logo" src="assets/icon.svg" alt="Logo de TRONO">
+          <div>
+            <p class="eyebrow">Liga fitness</p>
+            <h1>TRONO</h1>
+            <p class="tagline">Cada prueba tiene un rey. Retalo.</p>
+          </div>
+        </div>
+        <button class="install-button" type="button" id="installButton" hidden aria-label="Instalar TRONO">
+          Instalar
+        </button>
+      </header>
+
+      <main class="screen-stack">
+        <section class="screen is-active" id="home" data-screen="home" aria-labelledby="home-title">
+          <section class="module account-module">
+            <div class="module-header">
+              <h2 id="home-title">Crear cuenta</h2>
+              <span>Prueba MVP</span>
+            </div>
+            <form class="account-form" id="accountForm">
+              <label>
+                Correo
+                <input id="accountEmail" type="email" autocomplete="email" placeholder="admin@trono.app">
+              </label>
+              <label>
+                Usuario
+                <input id="accountUsername" type="text" autocomplete="username" placeholder="admin">
+              </label>
+              <label>
+                Contraseña
+                <input id="accountPassword" type="password" autocomplete="current-password" placeholder="Admin123!">
+              </label>
+              <div class="button-row">
+                <button class="mini-button" type="submit">Registrarme</button>
+                <button class="ghost-button" type="button" id="adminLoginButton">Usar admin</button>
+              </div>
+            </form>
+            <div class="account-status" id="accountStatus">
+              <strong>Modo visitante</strong>
+              <small>Admin: admin@trono.app / admin / Admin123!</small>
+            </div>
+          </section>
+
+          <div class="action-grid">
+            <button class="primary-action" type="button" data-open-upload>
+              <span>Subir intento</span>
+              <small>Video, marca y validacion</small>
+            </button>
+            <button class="secondary-action" type="button" data-go="challenges">
+              <span>Ver retos</span>
+              <small>Abiertos y en validacion</small>
+            </button>
+          </div>
+
+          <section class="quick-options" aria-label="Opciones principales">
+            <details class="option-panel" open>
+              <summary>Trono destacado</summary>
+              <div class="hero-card">
+                <div>
+                  <span class="live-badge">CORONA EN JUEGO</span>
+                  <h2>Dominadas estrictas</h2>
+                  <p>CDMX. El rey actual defiende 28 repeticiones.</p>
+                </div>
+                <div class="hero-score">
+                  <strong>28</strong>
+                  <span>REPS</span>
+                </div>
+              </div>
+            </details>
+
+            <details class="option-panel">
+              <summary>Resumen de liga</summary>
+              <section class="dashboard-grid" aria-label="Resumen principal">
+                <article class="metric-card">
+                  <span>Retos activos</span>
+                  <strong>42</strong>
+                  <small>12 cierran hoy</small>
+                </article>
+                <article class="metric-card">
+                  <span>Ranking semanal</span>
+                  <strong>#1 REX</strong>
+                  <small>1,840 pts</small>
+                </article>
+                <article class="metric-card">
+                  <span>Gyms destacados</span>
+                  <strong>8</strong>
+                  <small>Con retos activos</small>
+                </article>
+              </section>
+            </details>
+
+            <details class="option-panel">
+              <summary>Ejercicios iniciales</summary>
+              <div class="card-list" id="exerciseList"></div>
+            </details>
+
+            <details class="option-panel">
+              <summary>Jueces y validadores</summary>
+              <div class="judge-card">
+                <div>
+                  <strong>Solicitar ser juez</strong>
+                  <small>Especialidad: fuerza. Experiencia: 3 años. Estado: pendiente.</small>
+                </div>
+                <button class="mini-button" type="button" id="judgeButton">Aplicar</button>
+              </div>
+            </details>
+          </section>
+        </section>
+
+        <section class="screen" id="challenges" data-screen="challenges" aria-labelledby="challenges-title">
+          <div class="module">
+            <div class="module-header">
+              <h2 id="challenges-title">Retos</h2>
+              <span>Filtra por estado</span>
+            </div>
+            <div class="status-tabs" role="group" aria-label="Estados de retos">
+              <button type="button" class="is-selected" data-filter="Todos">Todos</button>
+              <button type="button" data-filter="Abierto">Abiertos</button>
+              <button type="button" data-filter="Aceptado">Aceptados</button>
+              <button type="button" data-filter="Validacion">Validacion</button>
+              <button type="button" data-filter="Finalizado">Finalizados</button>
+            </div>
+            <div class="card-list" id="challengeList"></div>
+          </div>
+        </section>
+
+        <section class="screen" id="rankings" data-screen="rankings" aria-labelledby="rankings-title">
+          <div class="module">
+            <div class="module-header">
+              <h2 id="rankings-title">Rankings</h2>
+              <span>Semana actual</span>
+            </div>
+            <div class="ranking-grid" id="rankingList"></div>
+          </div>
+        </section>
+
+        <section class="screen" id="teams" data-screen="teams" aria-labelledby="teams-title">
+          <div class="module">
+            <div class="module-header">
+              <h2 id="teams-title">Teams</h2>
+              <span>Entrena y compite</span>
+            </div>
+            <div class="card-list" id="teamList"></div>
+          </div>
+        </section>
+
+        <section class="screen" id="gyms" data-screen="gyms" aria-labelledby="gyms-title">
+          <div class="module">
+            <div class="module-header">
+              <h2 id="gyms-title">Gyms</h2>
+              <span>Sedes competitivas</span>
+            </div>
+            <div class="card-list" id="gymList"></div>
+            <button class="wide-button" type="button" id="registerGymButton">Inscribir gym</button>
+          </div>
+        </section>
+
+        <section class="screen" id="upload" data-screen="upload" aria-labelledby="upload-title">
+          <div class="module upload-module">
+            <div class="module-header">
+              <h2 id="upload-title">Subir intento</h2>
+              <span>Envio a validacion</span>
+            </div>
+
+            <div class="selected-exercise">
+              <span>Ejercicio seleccionado</span>
+              <strong id="selectedExerciseName">Dominadas</strong>
+            </div>
+
+            <section class="exercise-library" aria-labelledby="exercise-library-title">
+              <div class="module-header compact">
+                <h2 id="exercise-library-title">Lista de ejercicios</h2>
+                <span>Toca para seleccionar</span>
+              </div>
+              <div class="accordion-list" id="exerciseAccordion"></div>
+            </section>
+
+            <div class="form-grid">
+              <label>
+                Categoria
+                <select id="attemptCategory">
+                  <option>Varonil libre</option>
+                  <option>Femenil libre</option>
+                  <option>Principiante</option>
+                  <option>Intermedio</option>
+                  <option>Avanzado</option>
+                  <option>Master 35+</option>
+                </select>
+              </label>
+              <label>
+                Ciudad
+                <select id="attemptCity">
+                  <option>CDMX</option>
+                  <option>Guadalajara</option>
+                  <option>Monterrey</option>
+                  <option>Puebla</option>
+                  <option>Online</option>
+                </select>
+              </label>
+              <label>
+                Gym
+                <select id="attemptGym"></select>
+              </label>
+              <label>
+                Marca lograda
+                <input id="attemptMark" type="text" placeholder="Ej. 28 reps, 140 kg, 03:20 min">
+              </label>
+            </div>
+            <label class="drop-zone" for="videoInput">
+              <input id="videoInput" type="file" accept="video/*" capture="environment">
+              <span class="upload-mark" aria-hidden="true">REC</span>
+              <strong>Subir video</strong>
+              <small>Graba desde Android o elige un archivo de galeria.</small>
+            </label>
+            <video id="previewVideo" class="video-preview" controls playsinline hidden></video>
+            <button class="wide-button" type="button" id="submitAttemptButton">Enviar a validacion</button>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navegacion principal">
+        <button class="is-active" type="button" data-tab="home" aria-label="Inicio">
+          <span aria-hidden="true">IN</span>
+          Inicio
+        </button>
+        <button type="button" data-tab="challenges" aria-label="Retos">
+          <span aria-hidden="true">RT</span>
+          Retos
+        </button>
+        <button type="button" data-tab="rankings" aria-label="Rankings">
+          <span aria-hidden="true">RK</span>
+          Rankings
+        </button>
+        <button type="button" data-tab="teams" aria-label="Teams">
+          <span aria-hidden="true">TM</span>
+          Teams
+        </button>
+        <button type="button" data-tab="gyms" aria-label="Gyms">
+          <span aria-hidden="true">GY</span>
+          Gyms
+        </button>
+      </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=3" defer></script>
+  </body>
+</html>

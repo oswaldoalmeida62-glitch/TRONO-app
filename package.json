@@ -1,0 +1,16 @@
+{
+  "name": "trono",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TRONO MVP, liga fitness competitiva como PWA responsive.",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "start": "node dev-server.mjs",
+    "preview": "node dev-server.mjs",
+    "build": "node -e \"console.log('TRONO es una app estatica. No requiere build.')\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
